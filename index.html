@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEN 1010 naslag</title>
+<meta name="claude:search" content="Dutch reference app for NEN 1010 electrical installations. Browse chapters, search clauses, click a clause number for a plain-language explanation with related clauses, and use calculators for design current, voltage drop, loop impedance and protective conductor size.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9edee;--card:#fff;--ink:#17252b;--mute:#52656d;--line:#c3cdd1;--cu:#a4521f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#152025;--card:#1f2d33;--ink:#e8eef0;--mute:#9fb1b9;--line:#3a4b52;--cu:#eb9a63}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#152025;--card:#1f2d33;--ink:#e8eef0;--mute:#9fb1b9;--line:#3a4b52;--cu:#eb9a63}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif}
+header{padding:20px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:2rem}h2{font-size:1.25rem;margin:0 0 8px}
+.pe{height:8px;background:repeating-linear-gradient(120deg,#3b9a45 0 18px,#f2d21f 18px 36px)}
+main{max-width:1100px;margin:auto;padding:0 20px 30px;display:grid;grid-template-columns:230px 1fr;gap:20px}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+nav{display:flex;flex-direction:column;gap:4px}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+button{cursor:pointer;text-align:left}
+button[aria-current=true]{border-color:var(--cu);box-shadow:inset 5px 0 var(--cu);font-weight:700}
+:focus-visible{outline:3px solid var(--cu)}
+input,select{width:100%;min-width:0}
+.row{display:grid;grid-template-columns:88px 1fr;gap:12px;width:100%;margin-bottom:6px}
+.nr{color:var(--cu);font-weight:700;text-decoration:underline}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%);border:0;border-left:6px solid var(--cu);background:var(--card);color:var(--ink);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.f{overflow-wrap:anywhere;font-size:1.2rem;font-weight:700;border-block:1px solid var(--line);padding:8px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 12px;margin:8px 0 16px}.calc label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-width:0}.calc input,.calc select{height:44px}table{font-variant-numeric:tabular-nums}th:first-child,td:first-child,.lw th,.lw td{text-align:left;vertical-align:top}
+output{display:block;font-size:1.3rem;font-weight:700;margin-bottom:24px}
+a{color:var(--cu)}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:3px 8px;text-align:right}summary{cursor:pointer;padding:6px 0;font-weight:700}small{color:var(--mute)}
+</style></head><body>
+<div class="pe"></div>
+<header><h1>NEN 1010 naslag</h1><small>Klik op een rubriek voor uitleg. Eigen samenvatting, niet de normtekst: controleer nummers en waarden in jouw editie.</small></header>
+<main><nav id="nav" aria-label="Hoofdstukken"></nav><section><input id="q" type="search" placeholder="Zoek, bv. badkamer, aarding of 543" aria-label="Zoeken"><h2 id="kop" style="margin-top:16px"></h2><div id="list"></div></section></main>
+<dialog id="d" aria-labelledby="dt"></dialog>
+<script>
+// nummer|titel|uitleg|formule|verwant
+const R=`11|Toepassingsgebied|Ontwerp, aanleg en inspectie van laagspanningsinstallaties, tot 1000 V AC of 1500 V DC.||13
+13|Uitgangspunten|Bescherming tegen schok, warmte, overstroom en overspanning; goed ontwerp, materieel en uitvoering.||41
+2|Termen en definities|Actief deel: staat normaal onder spanning, ook de N. Metalen gestel: kan bij een fout onder spanning komen. Vreemd geleidend deel: hoort niet bij de installatie maar kan een potentiaal invoeren.||411.3.1.2
+311|Vermogen en gelijktijdigheid|Bepaal het maximale vermogen en houd rekening met gelijktijdig gebruik.|I = g × ΣI|523
+312|Stroomstelsels|TN-S: PE en N gescheiden. TN-C-S: eerst PEN, daarna gescheiden. TT: eigen elektrode. IT: net niet of via impedantie geaard.||411.4 411.5
+313|Voeding|Stel spanning, frequentie, kortsluitstroom, Zs en beschikbare stroom vast.||434
+314|Groepenindeling|Verdeel in groepen om uitval en gevaar te beperken en veilig te kunnen werken.||536
+411.3.1.1|Beschermende aarding|Elk metalen gestel wordt op een beschermingsleiding aangesloten.||543.1
+411.3.1.2|Hoofdvereffening|Water-, gas- en verwarmingsleidingen en metalen constructiedelen gaan op de hoofdaardrail.||544.1 542.4
+411.3.2|Uitschakeltijden|Eindgroepen bij 230 V: TN 0,4 s en TT 0,2 s. Verdeelleidingen: TN 5 s en TT 1 s.||411.4 411.5
+411.4|TN-stelsel|De foutstroom moet hoog genoeg zijn om op tijd uit te schakelen. B16 vraagt 80 A, C16 160 A.|Zs × Ia ≤ U0|411.3.2
+411.5|TT-stelsel|Meestal schakelt een aardlekbeveiliging uit. Bij 30 mA is de theoretische grens 1667 Ω; houd praktisch veel lager aan.|RA × IΔn ≤ 50 V|542.2
+414|SELV en PELV|Veilig gescheiden extra lage spanning. SELV is niet geaard, PELV wel.||701
+415|Aanvullende bescherming|Aardlek van 30 mA en aanvullende vereffening. Controleer de vereffening met de formule.|R ≤ 50 V / Ia|544.2
+42|Thermische invloeden|Materieel mag door warmte of vlambogen geen brand of verbranding veroorzaken.||522
+433|Overbelasting|Stem belasting, beveiliging en leiding op elkaar af.|Ib ≤ In ≤ Iz en I2 ≤ 1,45 Iz|523
+434|Kortsluiting|Voldoende afschakelvermogen en een leiding die de kortsluitwarmte aankan.|I²t ≤ k²S²|543.1
+443|Overspanning|Pas overspanningsbeveiliging toe waar de norm of een risicobeoordeling dat vraagt.||53
+514.3|Aderkleuren|L1 bruin, L2 zwart, L3 grijs, N blauw, PE groen-geel.||543.1
+522|Uitwendige invloeden|Leidingen en materieel moeten bestand zijn tegen water, warmte, stof en beschadiging.||523
+523|Toelaatbare stroom|Iz hangt af van legwijze, temperatuur en bundeling.|Iz = Iz0 × k1 × k2|433
+524|Minimale doorsnede|Vaste koperen licht- en krachtleidingen: minimaal 1,5 mm².||523
+525|Spanningsverlies|Richtwaarde openbaar net: verlichting 3 %, overig 5 %.|ΔU = 2·L·I·ρ·cos φ / A|524
+53|Schakel- en verdeelmaterieel|Kies aardlek, overstroombeveiliging en SPD passend bij de toepassing.||536
+536|Selectiviteit|Bij voorkeur spreekt alleen de beveiliging het dichtst bij de fout aan.||314
+542.2|Aardelektrode|Staaf, lint, ring of fundering; bestand tegen corrosie en uitdrogen. Een gasleiding is geen elektrode.||542.3
+542.3|Aardleiding|In de grond zonder corrosiebescherming: 25 mm² Cu of 50 mm² staal. Wel corrosie-, niet mechanisch beschermd: 16 mm².||542.4
+542.4|Hoofdaardrail|Knooppunt voor aardleiding, PE en vereffening; aardleiding losneembaar met gereedschap voor meting.||544.1
+543.1|Doorsnede PE|S ≤ 16: gelijk aan S. Tot 35: 16. Boven 35: S/2. Los gelegd: min. 2,5 mm² beschermd, 4 mm² onbeschermd.|S ≥ √(I²t) / k|543.3
+543.3|Doorgang van de PE|Geen schakelaar in de PE; verbindingen moeten controleerbaar zijn.||6.4
+543.4|PEN-leiding|Alleen vast aangelegd, min. 10 mm² Cu of 16 mm² Al. Na splitsing N en PE nooit meer verbinden.||312
+544.1|Doorsnede hoofdvereffening|Minimaal 6 mm² Cu, 16 mm² Al of 50 mm² staal.||411.3.1.2
+544.2|Aanvullende vereffening|Tussen gestellen: minstens de kleinste PE. Naar vreemd deel: minstens de halve PE-doorsnede.||415
+6.4|Eerste inspectie|Eerst visueel, daarna doorgang, isolatie (500 V DC, ≥ 1 MΩ), uitschakeling, polariteit en werking. Leg alles vast.||6.5
+6.5|Periodieke inspectie|Controle of de installatie veilig blijft; interval volgens risico. Zie ook NEN 3140.||6.4
+701|Bad en douche|Zone 0: SELV ≤ 12 V AC, IPX7. Zones 1 en 2: min. IPX4. 30 mA aardlek en zo nodig aanvullende vereffening.||415 544.2
+712|Zonnepanelen|De DC-zijde kan bij uitgeschakeld net onder spanning staan.||443
+722|Laadpunten|Eigen groep per laadpunt; 30 mA aardlek type B, of type A met 6 mA DC-detectie.||53
+81|Energie-efficiëntie|Verliezen beperken, meten en sturen.||82
+82|Prosumer|Opwek, opslag en verbruik, ook in eilandbedrijf.||312`.split('\n').map(r=>{const[n,t,u,f,v]=r.split('|');return{n,t,u,f,v:v?v.split(' '):[]}});
+// per formule: wat doe je, symbolen, voorbeeld
+const X={
+'311':['Niet alles staat tegelijk vol aan. Je vermenigvuldigt de opgetelde stromen met een gelijktijdigheidsfactor.','I = stroom voor het ontwerp (A); g = gelijktijdigheidsfactor (0 t/m 1); ΣI = alle stromen opgeteld (A)','Drie groepen van 16 A, g = 0,7 (aanname).|ΣI = 3 × 16 = 48 A|I = 0,7 × 48 = 33,6 A'],
+'411.4':['Bij een fout naar het gestel moet de stroom hoog genoeg zijn om de automaat snel te laten uitschakelen.','Zs = impedantie van de foutkring (Ω); Ia = stroom die op tijd uitschakelt (A); U0 = spanning fase-aarde (230 V)','B16, gemeten Zs = 0,8 Ω.|Ia = 5 × 16 = 80 A|0,8 × 80 = 64 V ≤ 230 V: voldoet|Grootste toegestane Zs = 230 / 80 = 2,88 Ω'],
+'411.5':['De spanning op het gestel mag bij een fout niet boven 50 V komen voordat de aardlek uitschakelt.','RA = weerstand van elektrode en PE samen (Ω); IΔn = aanspreekstroom van de aardlek (A)','RA = 120 Ω, aardlek 30 mA = 0,03 A.|120 × 0,03 = 3,6 V|3,6 V ≤ 50 V: voldoet'],
+'415':['Controle of twee gelijktijdig aanraakbare delen goed genoeg vereffend zijn.','R = weerstand tussen de twee delen (Ω); Ia = aanspreekstroom van de beveiliging (A)','B16, dus Ia = 80 A.|R mag hoogstens 50 / 80 = 0,625 Ω zijn|Gemeten 0,2 Ω: voldoet'],
+'433':['De beveiliging moet de belasting doorlaten en de leiding beschermen.','Ib = ontwerpstroom; In = nominale stroom van de beveiliging; Iz = toelaatbare stroom van de leiding; I2 = stroom waarbij de beveiliging zeker aanspreekt (allemaal in A)','Ib = 13 A, B16, 1,5 mm² in legwijze B1 (Iz = 17,5 A).|13 ≤ 16 ≤ 17,5: voldoet|I2 = 1,45 × 16 = 23,2 A|1,45 × 17,5 = 25,4 A, dus 23,2 ≤ 25,4: voldoet'],
+'434':['De warmte die de beveiliging bij kortsluiting doorlaat (links) mag niet groter zijn dan wat de ader aankan (rechts).','I = kortsluitstroom (A); t = uitschakeltijd (s); k = materiaalconstante (koper: PVC 115, XLPE 143); S = doorsnede (mm²). Onder 0,1 s neem je I²t uit de gegevens van de fabrikant.','2,5 mm² koper met PVC.|k²S² = 115² × 2,5² = 82 656 A²s|Stel: de fabrikant geeft I²t = 30 000 A²s|30 000 ≤ 82 656: voldoet|Zonder begrenzing mag 1000 A hoogstens 82 656 / 1000² = 0,083 s duren'],
+'523':['De waarde uit de tabel geldt onder standaardomstandigheden. Wijkt jouw situatie af, dan corrigeer je.','Iz0 = waarde uit de tabel (A); k1 = temperatuurfactor; k2 = groeperingsfactor','2,5 mm², B1, PVC, 2 belaste aders: Iz0 = 24 A.|40 °C: k1 = 0,87. Twee groepen: k2 = 0,80|Iz = 24 × 0,87 × 0,80 = 16,7 A'],
+'525':['Berekent hoeveel spanning je in de leiding verliest. Deze eenvoudige vorm geldt voor 1 fase; bij 3 fasen vervang je 2 door √3.','L = enkele lengte (m); I = stroom (A); ρ = 0,0225 Ω·mm²/m (warm koper); cos φ = arbeidsfactor; A = doorsnede (mm²). Reactantie is verwaarloosd.','25 m, 13 A, 2,5 mm², cos φ = 1.|ΔU = 2 × 25 × 13 × 0,0225 × 1 / 2,5 = 5,85 V|5,85 / 230 × 100 = 2,5 %'],
+'543.1':['De kleinste PE-doorsnede die de foutstroom kan verdragen zonder te heet te worden.','S = doorsnede PE (mm²); I = foutstroom (A); t = uitschakeltijd (s); k = materiaalconstante','I = 1500 A, t = 0,2 s, k = 143.|√(1500² × 0,2) = 671|671 / 143 = 4,7 mm², kies 6 mm²']};
+const H=['Toepassingsgebied','Termen','Algemene kenmerken','Bescherming','Materieel','Inspectie','Bijzondere ruimten','Functionele aspecten','Rekenen'];
+const $=id=>document.getElementById(id);let h=0;
+const ch=n=>n[0]==='1'?0:+n[0]-1;
+const row=r=>`<button class="row" data-r="${r.n}"><span class="nr">${r.n}</span><span>${r.t}</span></button>`;
+const nl=(x,d=1)=>x.toLocaleString('nl-NL',{maximumFractionDigits:d});
+const DS=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+// Iz0 koper; lucht 30 °C, grond 20 °C en 2,5 K·m/W; 0 = geen waarde
+const IZ={PVC2:{A1:[14.5,19.5,26,34,46,61,80,99,119,151,182,210,240,273,321,367],A2:[14,18.5,25,32,43,57,75,92,110,139,167,192,219,248,291,334],B1:[17.5,24,32,41,57,76,101,125,151,192,232,269,300,341,400,458],B2:[16.5,23,30,38,52,69,90,111,133,168,201,232,258,294,344,394],C:[19.5,27,36,46,63,85,112,138,168,213,258,299,344,392,461,530],D1:[22,29,37,46,60,78,99,119,140,173,204,231,261,292,336,379],D2:[22,28,38,48,64,83,110,132,156,192,230,261,293,331,382,427],E:[22,30,40,51,70,94,119,148,180,232,282,328,379,434,514,593],F:[0,0,0,0,0,0,131,162,196,251,304,352,406,463,546,629]},
+PVC3:{A1:[13.5,18,24,31,42,56,73,89,108,136,164,188,216,245,286,328],A2:[13,17.5,23,29,39,52,68,83,99,125,150,172,196,223,261,298],B1:[15.5,21,28,36,50,68,89,110,134,171,207,239,262,296,346,394],B2:[15,20,27,34,46,62,80,99,118,149,179,206,225,255,297,339],C:[17.5,24,32,41,57,76,96,119,144,184,223,259,299,341,403,464],D1:[18,24,30,38,50,64,82,98,116,143,169,192,217,243,280,316],D2:[19,24,33,41,54,70,92,110,130,162,193,220,246,278,320,359],E:[18.5,25,34,43,60,80,101,126,153,196,238,276,319,364,430,497],F:[0,0,0,0,0,0,110,137,167,216,264,308,356,409,485,561]},
+XLPE2:{A1:[19,26,35,45,61,81,106,131,158,200,241,278,318,362,424,486],A2:[18.5,25,33,42,57,76,99,121,145,183,220,253,290,329,386,442],B1:[23,31,42,54,75,100,133,164,198,253,306,354,393,449,528,603],B2:[22,30,40,51,69,91,119,146,175,221,265,305,334,384,459,532],C:[24,33,45,58,80,107,138,171,209,269,328,382,441,506,599,693],D1:[25,33,43,53,71,91,116,139,164,203,239,271,306,343,395,446],D2:[27,35,46,58,77,100,129,155,183,225,270,306,343,387,448,502],E:[26,36,49,63,86,115,149,185,225,289,352,410,473,542,641,741],F:[0,0,0,0,0,0,161,200,242,310,377,437,504,575,679,783]},
+XLPE3:{A1:[17,23,31,40,54,73,95,117,141,179,216,249,285,324,380,435],A2:[16.5,22,30,38,51,68,89,109,130,164,197,227,259,295,346,396],B1:[20,28,37,48,66,88,117,144,175,222,269,312,342,384,450,514],B2:[19.5,26,35,44,60,80,105,128,154,194,233,268,300,340,398,455],C:[22,30,40,52,71,96,119,147,179,229,278,322,371,424,500,576],D1:[21,28,36,44,58,75,96,115,135,167,197,223,251,281,324,365],D2:[23,30,39,49,65,84,107,129,153,188,226,257,287,324,375,419],E:[23,32,42,54,75,100,127,158,192,246,298,346,399,456,538,621],F:[0,0,0,0,0,0,135,169,207,268,328,383,444,510,607,703]}};
+const T=[10,15,20,25,30,35,40,45,50,55,60];
+const KT={PVC:[1.22,1.17,1.12,1.06,1,.94,.87,.79,.71,.61,.5],XLPE:[1.15,1.12,1.08,1.04,1,.96,.91,.87,.82,.76,.71]};
+const TG=[10,15,20,25,30,35,40],KTG={PVC:[1.1,1.05,1,.95,.89,.84,.77],XLPE:[1.07,1.04,1,.96,.93,.89,.85]};
+const RG=[.5,.7,1,1.5,2,2.5,3],KR={D1:[1.28,1.2,1.18,1.1,1.05,1,.96],D2:[1.88,1.62,1.5,1.28,1.12,1,.9]};
+const GD={D1:[1,.85,.75,.7,.65,.6],D2:[1,.75,.65,.6,.55,.5]};
+const GN=[1,2,3,4,5,6,7,8,9,12,16,20];
+const KG={bundel:[1,.8,.7,.65,.6,.57,.54,.52,.5,.45,.41,.38],laag:[1,.85,.79,.75,.73,.72,.72,.71,.7,.7,.7,.7],goot:[1,.88,.82,.77,.75,.73,.73,.72,.72,.72,.72,.72],ladder:[1,.87,.82,.8,.8,.79,.79,.78,.78,.78,.78,.78]};
+const IN=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630];
+const fld=(id,l,v)=>`<label>${l}<input id="${id}" type="number" step="any" value="${v}"></label>`;
+const sel=(id,l,o,d)=>`<label>${l}<select id="${id}">${o.map(([v,t])=>`<option value="${v}"${v==d?' selected':''}>${t}</option>`).join('')}</select></label>`;
+const tab=(cap,head,rows)=>`<details><summary>${cap}</summary><div style="overflow-x:auto"><table><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${typeof x==='number'?nl(x,2):x}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
+const NR=[[1,"A1","Losse aders of eenaderige kabels in buis, in thermisch isolerende wand",""],[2,"A2","Meeraderige kabel in buis, in thermisch isolerende wand",""],[3,"A1","Meeraderige kabel direct in thermisch isolerende wand",""],[4,"B1","Losse aders of eenaderige kabels in buis op houten of stenen wand",""],[5,"B2","Meeraderige kabel in buis op houten of stenen wand",""],[6,"B1","Aders of eenaderige kabels in wandgoot, horizontaal",""],[7,"B1","Aders of eenaderige kabels in wandgoot, verticaal",""],[8,"B2","Meeraderige kabel in wandgoot, horizontaal","Nog in studie in de tabel. B2 mag worden gebruikt."],[9,"B2","Meeraderige kabel in wandgoot, verticaal",""],[10,"B1","Aders of eenaderige kabels in opgehangen goot",""],[11,"B2","Meeraderige kabel in opgehangen goot",""],[12,"A1","Aders of eenaderige kabels in sierlijst",""],[15,"A1","Aders in buis, of kabel, in deurlijst (architraaf)",""],[16,"A1","Aders in buis, of kabel, in raamkozijn",""],[20,"C","Kabel bevestigd op houten of stenen wand",""],[21,"C","Kabel direct onder houten of stenen plafond","Gebruik de groeperingsfactor voor montage onder een plafond."],[22,"E","Kabel op afstand van het plafond","Nog in studie in de tabel. E mag worden gebruikt."],[23,"C","Vaste aansluiting van opgehangen verbruikstoestel","Groeperingsfactor als onder een plafond."],[30,"C","Kabel op ongeperforeerde kabelgoot","Groeperingsfactor voor één laag op wand of dichte goot."],[31,"E","Kabel op geperforeerde kabelgoot","E = meeraderig, F = eenaderig. Kies hieronder."],[32,"E","Kabel op beugels of draadgoot","E = meeraderig, F = eenaderig. Kies hieronder."],[33,"E","Kabel op afstand (meer dan 0,3 De) van de wand","E = meeraderig, F = eenaderig. Kies hieronder. Ook G is mogelijk."],[34,"E","Kabel op kabelladder","E = meeraderig, F = eenaderig. Kies hieronder."],[35,"E","Kabel opgehangen aan of met draagdraad","E = meeraderig, F = eenaderig. Kies hieronder."],[36,"G","Blanke of geïsoleerde geleiders op isolatoren",""],[40,"B2","Kabel in bouwkundige holte","Holte V van 1,5 tot 5 De: B2. Van 5 tot 20 De: B1."],[41,"B2","Aders in buis in bouwkundige holte","Holte V van 1,5 tot 20 De: B2. Vanaf 20 De: B1."],[42,"B2","Kabel in buis in bouwkundige holte","Nog in studie in de tabel. Holte V van 1,5 tot 20 De: B2. Vanaf 20 De: B1."],[43,"B2","Aders in kabelkoker in bouwkundige holte","Holte V van 1,5 tot 20 De: B2. Vanaf 20 De: B1."],[44,"B2","Kabel in kabelkoker in bouwkundige holte","Nog in studie in de tabel. Holte V van 1,5 tot 20 De: B2. Vanaf 20 De: B1."],[45,"B2","Aders in kabelkoker in metselwerk (max. 2 K·m/W)","Holte V van 1,5 tot 5 De: B2. Van 5 tot 50 De: B1."],[46,"B2","Kabel in kabelkoker in metselwerk (max. 2 K·m/W)","Nog in studie in de tabel. Holte V van 1,5 tot 20 De: B2. Vanaf 20 De: B1."],[47,"B2","Kabel boven plafond of onder verhoogde vloer","Holte V van 1,5 tot 5 De: B2. Van 5 tot 50 De: B1."],[50,"B1","Aders of eenaderige kabels in vlakke vloergoot",""],[51,"B2","Meeraderige kabel in vlakke vloergoot",""],[52,"B1","Aders of eenaderige kabels in verzonken goot",""],[53,"B2","Meeraderige kabel in verzonken goot",""],[54,"B2","Aders of eenaderige kabels in buis in ongeventileerd kabelkanaal","Holte V van 1,5 tot 20 De: B2. Vanaf 20 De: B1."],[55,"B1","Aders in buis in open of geventileerd vloerkanaal","Meeraderige kabel: B2."],[56,"B1","Mantelkabel in open of geventileerd kabelkanaal",""],[57,"C","Kabel direct in metselwerk, zonder extra mechanische bescherming",""],[58,"C","Kabel direct in metselwerk, met extra mechanische bescherming",""],[59,"B1","Aders of eenaderige kabels in buis in metselwerk",""],[60,"B2","Meeraderige kabel in buis in metselwerk",""],[70,"D1","Meeraderige kabel in buis of koker in de grond",""],[71,"D1","Eenaderige kabel in buis of koker in de grond",""],[72,"D2","Mantelkabel direct in de grond, zonder extra mechanische bescherming",""],[73,"D2","Mantelkabel direct in de grond, met extra mechanische bescherming",""]];
+const ref=r=>r[1]=='E'&&r[0]!=22?(r[0]==33?'E, F of G':'E of F'):/V van/.test(r[3])?'B2 of B1':r[1];
+const calc=`<h2>Leiding dimensioneren</h2><div class="calc">
+${fld('p','P (W)',3000)}${fld('c','cos φ',1)}${sel('net','Net',[[1,'1 fase 230 V'],[3,'3 fasen 400 V']],1)}${fld('l','Lengte (m)',25)}
+${sel('iso','Isolatie',[['PVC','PVC 70 °C'],['XLPE','XLPE 90 °C']],'PVC')}
+${sel('nr','Nummer legwijze (tabel)',[['','Zelf de letter kiezen'],...NR.map(r=>[r[0],r[0]+': '+r[2]])],'')}
+${sel('m','Referentiemethode',[['A1','A1: aders in buis in isolerende wand'],['A2','A2: kabel in buis in isolerende wand'],['B1','B1: aders in buis op wand'],['B2','B2: kabel in buis op wand'],['C','C: kabel direct op wand'],['D1','D1: kabel in buis in de grond'],['D2','D2: kabel direct in de grond'],['E','E: meeraderig, vrij in lucht of geperforeerde goot'],['F','F: eenaderig tegen elkaar, vrij in lucht (vanaf 25 mm²)'],['G','G: op afstand, vrij in lucht (niet berekend)']],'B1')}
+${sel('t','Omgevingstemperatuur',T.map(x=>[x,x+' °C']),30)}
+${sel('tg','Grondtemperatuur (alleen D)',TG.map(x=>[x,x+' °C']),20)}
+${sel('rg','Grondweerstand K·m/W (alleen D)',RG.map(x=>[x,x]),2.5)}
+${sel('g','Aantal groepen bij elkaar',GN.map(x=>[x,x]),1)}
+${sel('gs','Manier van groeperen',[['bundel','Gebundeld of in buis'],['laag','Eén laag op wand of dichte goot'],['goot','Eén laag in geperforeerde goot'],['ladder','Eén laag op ladder of klemmen']],'bundel')}
+${sel('iw','Door thermische isolatie',[[1,'Niet'],[.88,'50 mm'],[.78,'100 mm'],[.63,'200 mm'],[.51,'400 mm'],[.5,'500 mm of meer']],1)}
+${sel('hm','3e harmonische (3 fasen)',[[1,'0 t/m 15 %'],[.86,'15 t/m 33 %']],1)}
+${sel('bv','Beveiliging',[['a','Installatieautomaat'],['s','Smeltpatroon gG']],'a')}
+${sel('k','Karakteristiek automaat',[[5,'B'],[10,'C'],[20,'D']],5)}
+${sel('mx','Max. spanningsverlies',[[3,'3 % (verlichting)'],[5,'5 % (overig)']],5)}
+${fld('z','Zs gemeten of berekend (Ω)',0.8)}</div><p id="nri" aria-live="polite"></p><output id="o1" aria-live="polite"></output>
+<details open><summary>Alle legwijzen uit de tabel</summary><div style="overflow-x:auto"><table class="lw"><tr><th>Nr.</th><th>Legwijze</th><th>Methode</th></tr>${NR.map(r=>`<tr><td>${r[0]}</td><td>${r[2]}${r[3]?`<br><small>${r[3]}</small>`:''}</td><td>${ref(r)}</td></tr>`).join('')}</table></div></details>
+<h2>Tabellen</h2>`+
+Object.entries(IZ).map(([n,o])=>tab(`Iz0 in A: ${n.slice(0,-1)}, ${n.slice(-1)} belaste aders`,['mm²',...Object.keys(o)],DS.map((d,i)=>[d,...Object.values(o).map(a=>a[i]||'–')]))).join('')+
+tab('Temperatuurfactor (lucht)',['°C','PVC','XLPE'],T.map((t,i)=>[t,KT.PVC[i],KT.XLPE[i]]))+
+tab('Groeperingsfactor (lucht)',['Groepen','Gebundeld','Wand','Geperf. goot','Ladder'],GN.map((g,i)=>[g,...Object.values(KG).map(a=>a[i])]))+
+tab('Grondtemperatuur',['°C','PVC','XLPE'],TG.map((t,i)=>[t,KTG.PVC[i],KTG.XLPE[i]]))+
+tab('Grondweerstand',['K·m/W','D1','D2'],RG.map((r,i)=>[r,KR.D1[i],KR.D2[i]]))+
+tab('Groepering in de grond (tegen elkaar)',['Groepen','D1','D2'],GD.D1.map((x,i)=>[i+1,x,GD.D2[i]]))+
+`<p><small>Waarden van IEC 60364-5-52 (basis van NEN 1010 rubriek 52); controleer ze in jouw editie. De groeperingsfactoren in de grond komen uit het hoofd. Niet meegenomen: methode G, aluminium, meerlaagse groepering en meer dan 33 % 3e harmonische.</small></small></p><div id="uit"></div>`;
+function reken(){if(!$('p'))return;$('uit').innerHTML='';const v=i=>$(i).value,n=i=>+v(i),o=$('o1'),t=n('net')==3,U=t?400:230,c=n('c');
+if(!(n('p')>0&&n('l')>0&&c>0&&c<=1)){o.textContent='Vul positieve waarden in; cos φ is maximaal 1.';return}
+const Ib=n('p')/((t?Math.sqrt(3):1)*U*c),In=IN.find(x=>x>=Ib);
+if(!In){o.textContent='Buiten het bereik van dit programma (boven 630 A).';return}
+const iso=v('iso'),m=v('m');
+if(m=='G'){o.textContent='Methode G heeft een eigen tabel die niet in dit programma zit.';return}
+const grond=m[0]=='D',gi=GN.indexOf(n('g'));
+if(grond&&n('g')>6){o.textContent='In de grond zijn maximaal 6 groepen opgenomen.';return}
+const kt=grond?KTG[iso][TG.indexOf(n('tg'))]*KR[m][RG.indexOf(n('rg'))]:KT[iso][T.indexOf(n('t'))],kg=grond?GD[m][gi]:KG[v('gs')][gi],ki=n('iw'),kh=t?n('hm'):1,K=kt*kg*ki*kh;
+const smelt=v('bv')=='s',i2=smelt?(In<16?1.9:1.6):1.45,nodig=In*Math.max(1,i2/1.45),rij=IZ[iso+(t?3:2)][m];
+const dU=A=>(t?Math.sqrt(3):2)*n('l')*Ib*(.0225*c/A+.00008*Math.sqrt(1-c*c));
+const i=DS.findIndex((A,i)=>rij[i]>0&&rij[i]*K>=nodig-1e-9&&dU(A)/U*100<=n('mx'));
+let h=`Ib = ${nl(Ib)} A, In = ${In} A<br>k = ${nl(kt,2)} × ${nl(kg,2)} × ${nl(ki,2)} × ${nl(kh,2)} = ${nl(K,2)}<br>`;
+if(i<0)h+='Geen doorsnede tot 300 mm² voldoet.';else{h+=`Kies ${nl(DS[i])} mm²<br>Iz = ${nl(rij[i])} × ${nl(K,2)} = ${nl(rij[i]*K)} A (nodig ${nl(nodig)} A)<br>ΔU = ${nl(dU(DS[i]),2)} V (${nl(dU(DS[i])/U*100)} %)<br>`;
+h+=smelt?'Uitschakeltijd bij fout: controleer met de smeltkarakteristiek.':n('z')>0?`Ik = ${nl(230/n('z'),0)} A, nodig ${n('k')*In} A: ${230/n('z')>=n('k')*In?'voldoet':'voldoet niet'}`:'Vul Zs in voor de uitschakelcontrole.'}
+o.innerHTML=h;
+uitleg({t,U,c,P:n('p'),Ib,In,kt,kg,ki,kh,K,m,grond,smelt,i2,nodig,A:i<0?0:DS[i],I0:i<0?0:rij[i],dU:i<0?0:dU(DS[i]),z:n('z'),k:n('k'),L:n('l'),mx:n('mx')})}
+function uitleg(x){const st=(t,f,u)=>`<li><b>${t}</b><p class="f">${f}</p><p>${u}</p></li>`,{t,U,c,P,Ib,In,kt,kg,ki,kh,K,m,grond,smelt,i2,nodig,A,I0,dU,z,k,L,mx}=x;
+let h=st('Ontwerpstroom',t?`Ib = P / (√3 × U × cos φ) = ${nl(P,0)} / (1,73 × ${U} × ${nl(c,2)}) = ${nl(Ib)} A`:`Ib = P / (U × cos φ) = ${nl(P,0)} / (${U} × ${nl(c,2)}) = ${nl(Ib)} A`,'De stroom die de belasting vraagt.')+
+st('Beveiliging kiezen',`Ib ≤ In: ${nl(Ib)} ≤ ${In} A`,'De eerste standaardwaarde die niet kleiner is dan Ib.')+
+st('Correctiefactoren',`k = ${nl(kt,2)} × ${nl(kg,2)} × ${nl(ki,2)} × ${nl(kh,2)} = ${nl(K,2)}`,(grond?'Grondtemperatuur en grondweerstand samen':'Omgevingstemperatuur')+', groepering, thermische isolatie en 3e harmonische, in die volgorde. 1 betekent: geen correctie.')+
+st('Eis aan de leiding',`Iz ≥ In × max(1; ${nl(i2,2)} / 1,45) = ${nl(nodig)} A`,`Volgt uit I2 ≤ 1,45 × Iz. Hier is I2 = ${nl(i2,2)} × In (${smelt?'smeltpatroon gG':'installatieautomaat'}).`);
+if(A){const R=.0225*c/A+.00008*Math.sqrt(1-c*c);
+h+=st('Doorsnede controleren',`Iz = Iz0 × k = ${nl(I0)} × ${nl(K,2)} = ${nl(I0*K)} A`,`Iz0 komt uit de tabel voor methode ${m}. Het programma neemt de kleinste doorsnede (${nl(A)} mm²) die zowel aan Iz als aan het spanningsverlies voldoet.`)+
+st('Spanningsverlies',`ΔU = ${t?'√3':'2'} × L × Ib × (ρ × cos φ / A + λ × sin φ) = ${t?'1,73':'2'} × ${nl(L)} × ${nl(Ib)} × ${nl(R,5)} = ${nl(dU,2)} V`,`ρ = 0,0225 Ω·mm²/m (koper, warm), λ = 0,00008 Ω/m. ${nl(dU,2)} / ${U} × 100 = ${nl(dU/U*100)} %, toegestaan ${mx} %.`);
+if(!smelt&&z>0)h+=st('Uitschakeling bij een fout (TN)',`Ik = U0 / Zs = 230 / ${nl(z,2)} = ${nl(230/z,0)} A; Ia = ${k} × ${In} = ${k*In} A`,230/z>=k*In?'Ik is minstens Ia, dus de automaat schakelt magnetisch uit.':'Ik is kleiner dan Ia: verlaag Zs of kies een andere beveiliging.')}
+$('uit').innerHTML=`<h2>Zo is het berekend</h2><ol>${h}</ol><p><small>Niet gecontroleerd: kortsluitvastheid (I²t ≤ k²S²), afschakelvermogen en de doorsnede van de PE.</small></p>`}
+function draw(){const q=$('q').value.trim().toLowerCase();
+[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-current',!q&&i===h));
+const hit=R.filter(r=>q?(r.n+' '+r.t+' '+r.u+' '+r.f).toLowerCase().includes(q):ch(r.n)===h);
+$('kop').textContent=q?'Zoekresultaten':h<8?`Hoofdstuk ${h+1}: ${H[h]}`:H[h];
+$('list').innerHTML=!q&&h===8?calc:hit.map(row).join('')||'Niets gevonden. Probeer een ander woord of rubrieknummer.';reken()}
+function open_(n){const r=R.find(x=>x.n===n);if(!r)return;
+$('d').innerHTML=`<button data-x>Sluiten</button><h2 id="dt" style="margin-top:16px">${r.n} ${r.t}</h2><p>${r.u}</p>${r.f?`<p class="f">${r.f}</p>`:''}${X[n]?`<h2>Uitleg</h2><p>${X[n][0]}</p><p><small>${X[n][1]}</small></p><h2>Voorbeeld</h2><p>${X[n][2].split('|').join('<br>')}</p>`:''}<h2>Verwante rubrieken</h2>${r.v.map(v=>R.find(x=>x.n===v)).filter(Boolean).map(row).join('')}<p><a href="https://www.nen.nl/nieuws/elektrotechniek/vernieuwde-elektriciteitsnorm-nen-1010/" target="_blank" rel="noopener">Informatie over NEN 1010 bij NEN</a></p>`;
+if(!$('d').open)$('d').showModal()}
+$('nav').innerHTML=H.map((t,i)=>`<button data-h="${i}">${i<8?i+1+'. ':''}${t}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('d'))$('d').close();return}
+if(b.dataset.r)open_(b.dataset.r);else if(b.dataset.h){h=+b.dataset.h;$('q').value='';draw()}else if('x'in b.dataset)$('d').close()});
+$('q').oninput=draw;document.addEventListener('input',reken);document.addEventListener('change',e=>{const id=e.target.id;if(id==='nr'){const r=NR.find(x=>x[0]==e.target.value);if(r)$('m').value=r[1];$('nri').textContent=r?`Nr. ${r[0]}: methode ${ref(r)}. ${r[3]}`:''}else if(id==='m'){$('nr').value='';$('nri').textContent=''}reken()});draw();
+</script></body></html>
